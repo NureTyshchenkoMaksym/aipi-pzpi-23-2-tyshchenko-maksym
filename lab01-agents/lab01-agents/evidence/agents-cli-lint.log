@@ -1,0 +1,7 @@
+  ▸ uv sync --dev --extra lint
+Resolved 59 packages in 1ms
+Checked 56 packages in 0.33ms
+  ▸ uv run ruff check .
+All checks passed!
+  ▸ uv run ruff format . --check
+6 files already formatted

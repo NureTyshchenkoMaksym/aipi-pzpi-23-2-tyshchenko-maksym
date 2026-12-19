@@ -1,0 +1,81 @@
+{
+  "model_kind": "scripted",
+  "goal": "Чи ідемпотентний PUT?",
+  "answer": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4.\nPUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4.",
+  "decision_calls": 3,
+  "actual_llm_calls": 0,
+  "actions": 2,
+  "elapsed_s": 0.352294,
+  "events": [
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-1c20a921-6938-48e0-9723-b2191cc4b4bf",
+          "args": {
+            "name": "put"
+          },
+          "name": "lookup_http_method"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-1c20a921-6938-48e0-9723-b2191cc4b4bf",
+          "name": "lookup_http_method",
+          "response": {
+            "result": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4."
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-bb7cf53d-70b8-4a10-a335-7ef0dfa808a6",
+          "args": {
+            "name": "put",
+            "property_name": "idempotent"
+          },
+          "name": "check_property"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-bb7cf53d-70b8-4a10-a335-7ef0dfa808a6",
+          "name": "check_property",
+          "response": {
+            "result": "PUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [],
+      "text": [
+        "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4.\nPUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+      ],
+      "final": true
+    }
+  ]
+}

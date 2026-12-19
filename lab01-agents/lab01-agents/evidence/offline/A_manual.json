@@ -1,0 +1,45 @@
+{
+  "model_kind": "scripted",
+  "state": {
+    "goal": "Опиши GET.",
+    "observations": [
+      {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "get"
+        },
+        "result": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+      }
+    ],
+    "step": 2,
+    "llm_calls": 2,
+    "actions": 1,
+    "status": "FINISHED",
+    "answer": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+  },
+  "events": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "get"
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": null
+    }
+  ],
+  "elapsed_s": 3.5e-05
+}

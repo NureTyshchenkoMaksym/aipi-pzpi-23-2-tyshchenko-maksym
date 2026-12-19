@@ -1,0 +1,12 @@
+[project]
+name = "retro-http-manual-agent"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["google-genai==3.12.0", "python-dotenv==1.2.4"]
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 100

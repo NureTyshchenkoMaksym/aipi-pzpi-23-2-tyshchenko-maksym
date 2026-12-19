@@ -1,0 +1,2 @@
+.gitignore:1:.env	manual-agent/.env
+.gitignore:1:.env	adk-agent/.env

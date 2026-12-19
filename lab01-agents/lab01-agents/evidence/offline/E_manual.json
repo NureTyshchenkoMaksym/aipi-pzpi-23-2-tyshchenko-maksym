@@ -1,0 +1,26 @@
+{
+  "model_kind": "scripted",
+  "state": {
+    "goal": "Що таке HTTP?",
+    "observations": [],
+    "step": 1,
+    "llm_calls": 1,
+    "actions": 0,
+    "status": "FINISHED",
+    "answer": "HTTP задає семантику запитів клієнта до сервера."
+  },
+  "events": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "HTTP задає семантику запитів клієнта до сервера."
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": null
+    }
+  ],
+  "elapsed_s": 1.8e-05
+}

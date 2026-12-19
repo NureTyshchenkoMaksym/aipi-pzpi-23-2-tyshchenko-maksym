@@ -1,0 +1,65 @@
+{
+  "model_kind": "scripted",
+  "state": {
+    "goal": "second_action",
+    "observations": [
+      {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "put"
+        },
+        "result": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4."
+      },
+      {
+        "action": "check_property",
+        "arguments": {
+          "name": "put",
+          "property_name": "idempotent"
+        },
+        "result": "PUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+      }
+    ],
+    "step": 3,
+    "llm_calls": 3,
+    "actions": 2,
+    "status": "FINISHED",
+    "answer": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4.\nPUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+  },
+  "events": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "put"
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4."
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "check_property",
+        "arguments": {
+          "name": "put",
+          "property_name": "idempotent"
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": "PUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "PUT: Створює або замінює стан цільового ресурсу на передане представлення. Безпечний: ні (не гарантовано стандартом); ідемпотентний: так. Джерело: RFC 9110 §9.3.4.\nPUT — idempotent: так. Джерело: RFC 9110 §9.2; RFC 9110 §9.3.4."
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": null
+    }
+  ],
+  "elapsed_s": 4.5e-05
+}

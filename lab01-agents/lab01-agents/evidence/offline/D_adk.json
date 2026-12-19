@@ -1,0 +1,50 @@
+{
+  "model_kind": "scripted",
+  "goal": "Що таке метод WARP?",
+  "answer": "У базі немає перевірених відомостей: NOT_FOUND: warp",
+  "decision_calls": 2,
+  "actual_llm_calls": 0,
+  "actions": 1,
+  "elapsed_s": 0.313666,
+  "events": [
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-abb95632-e5b2-4b9d-9ca6-f1ff73d5d3ca",
+          "args": {
+            "name": "warp"
+          },
+          "name": "lookup_http_method"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-abb95632-e5b2-4b9d-9ca6-f1ff73d5d3ca",
+          "name": "lookup_http_method",
+          "response": {
+            "result": "NOT_FOUND: warp"
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [],
+      "text": [
+        "У базі немає перевірених відомостей: NOT_FOUND: warp"
+      ],
+      "final": true
+    }
+  ]
+}

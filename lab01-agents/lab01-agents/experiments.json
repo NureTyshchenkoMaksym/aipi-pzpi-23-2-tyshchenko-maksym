@@ -1,0 +1,7 @@
+[
+  {"id":"A","goal":"Опиши GET.","methods":["get"]},
+  {"id":"B","goal":"Порівняй GET і POST.","methods":["get","post"]},
+  {"id":"C","goal":"Порівняй POST, PUT і PATCH.","methods":["post","put","patch"]},
+  {"id":"D","goal":"Що таке метод WARP?","methods":["warp"]},
+  {"id":"E","goal":"Що таке HTTP?","methods":[]}
+]

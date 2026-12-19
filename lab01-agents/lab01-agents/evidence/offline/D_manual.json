@@ -1,0 +1,45 @@
+{
+  "model_kind": "scripted",
+  "state": {
+    "goal": "Що таке метод WARP?",
+    "observations": [
+      {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "warp"
+        },
+        "result": "NOT_FOUND: warp"
+      }
+    ],
+    "step": 2,
+    "llm_calls": 2,
+    "actions": 1,
+    "status": "FINISHED",
+    "answer": "У базі немає перевірених відомостей: NOT_FOUND: warp"
+  },
+  "events": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "lookup_http_method",
+        "arguments": {
+          "name": "warp"
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": "NOT_FOUND: warp"
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "У базі немає перевірених відомостей: NOT_FOUND: warp"
+        },
+        "decision_summary": "Контрольний сценарій"
+      },
+      "observation": null
+    }
+  ],
+  "elapsed_s": 3.9e-05
+}

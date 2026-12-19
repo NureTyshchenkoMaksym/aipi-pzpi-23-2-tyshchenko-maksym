@@ -1,0 +1,50 @@
+{
+  "model_kind": "scripted",
+  "goal": "Опиши GET.",
+  "answer": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1.",
+  "decision_calls": 2,
+  "actual_llm_calls": 0,
+  "actions": 1,
+  "elapsed_s": 0.340249,
+  "events": [
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-43facdbe-bd94-4cd9-8a34-d61927a0d7df",
+          "args": {
+            "name": "get"
+          },
+          "name": "lookup_http_method"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-43facdbe-bd94-4cd9-8a34-d61927a0d7df",
+          "name": "lookup_http_method",
+          "response": {
+            "result": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [],
+      "text": [
+        "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+      ],
+      "final": true
+    }
+  ]
+}

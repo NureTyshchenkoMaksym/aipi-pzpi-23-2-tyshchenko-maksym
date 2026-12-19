@@ -1,0 +1,80 @@
+{
+  "model_kind": "scripted",
+  "goal": "Порівняй GET і POST.",
+  "answer": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1.\nPOST: Передає вміст на обробку за правилами цільового ресурсу. Безпечний: ні (не гарантовано стандартом); ідемпотентний: ні (не гарантовано стандартом). Джерело: RFC 9110 §9.3.3.",
+  "decision_calls": 3,
+  "actual_llm_calls": 0,
+  "actions": 2,
+  "elapsed_s": 0.309881,
+  "events": [
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-8f3f3a65-ed11-4608-b1e9-aeceb51323e6",
+          "args": {
+            "name": "get"
+          },
+          "name": "lookup_http_method"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-8f3f3a65-ed11-4608-b1e9-aeceb51323e6",
+          "name": "lookup_http_method",
+          "response": {
+            "result": "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1."
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [
+        {
+          "id": "adk-5f400e32-009e-4c16-96c4-8fed94e177d2",
+          "args": {
+            "name": "post"
+          },
+          "name": "lookup_http_method"
+        }
+      ],
+      "function_responses": [],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [
+        {
+          "id": "adk-5f400e32-009e-4c16-96c4-8fed94e177d2",
+          "name": "lookup_http_method",
+          "response": {
+            "result": "POST: Передає вміст на обробку за правилами цільового ресурсу. Безпечний: ні (не гарантовано стандартом); ідемпотентний: ні (не гарантовано стандартом). Джерело: RFC 9110 §9.3.3."
+          }
+        }
+      ],
+      "text": [],
+      "final": false
+    },
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [],
+      "text": [
+        "GET: Отримує поточне представлення ресурсу. Безпечний: так; ідемпотентний: так. Джерело: RFC 9110 §9.3.1.\nPOST: Передає вміст на обробку за правилами цільового ресурсу. Безпечний: ні (не гарантовано стандартом); ідемпотентний: ні (не гарантовано стандартом). Джерело: RFC 9110 §9.3.3."
+      ],
+      "final": true
+    }
+  ]
+}

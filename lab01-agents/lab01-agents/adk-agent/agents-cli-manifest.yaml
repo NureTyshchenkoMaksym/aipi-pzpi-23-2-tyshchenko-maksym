@@ -1,0 +1,21 @@
+# Local equivalent of the prototype scaffold; generated manually.
+name: "retro-http-adk-agent"
+acli_version: "1.18.1"
+agent_directory: "app"
+region: "us-east1"
+base_template: "adk"
+generated_at: "2026-12-19"
+language: "python"
+framework: "adk"
+create_params:
+  root_agent_name: "retro_http_agent"
+  app_name: "app"
+  deployment_target: "none"
+  session_type: "none"
+  cicd_runner: "none"
+  agent_gateway: false
+  agent_guidance_filename: "AGENTS.md"
+  agent_runtime:
+    identity_default: "service_account"
+  cloud_run:
+    identity_default: "service_account"

@@ -1,0 +1,20 @@
+{
+  "model_kind": "scripted",
+  "goal": "Що таке HTTP?",
+  "answer": "HTTP задає семантику запитів клієнта до сервера.",
+  "decision_calls": 1,
+  "actual_llm_calls": 0,
+  "actions": 0,
+  "elapsed_s": 0.362204,
+  "events": [
+    {
+      "author": "retro_http_agent",
+      "function_calls": [],
+      "function_responses": [],
+      "text": [
+        "HTTP задає семантику запитів клієнта до сервера."
+      ],
+      "final": true
+    }
+  ]
+}
