@@ -1,0 +1,4 @@
+.gitignore:1:.env	kb-agent/.env
+.gitignore:9:chroma_data/	kb-agent/chroma_data/
+.gitignore:10:traces/	kb-agent/traces/
+.gitignore:4:.venv/	kb-agent/.venv/

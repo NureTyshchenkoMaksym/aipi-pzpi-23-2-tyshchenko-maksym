@@ -1,0 +1,4 @@
+chroma browse retro_study_hash --local --path chroma_data/local-study
+Observed TUI: Browsing Chroma Collection: retro_study_hash; (Error) Failed to load records.
+Inventory verified directly using Chroma PersistentClient; see collection.json.
+Local HTTP server attempted at 127.0.0.1:8765; HttpClient failed due missing socksio; loopback heartbeat unavailable. No client/server verification claimed.

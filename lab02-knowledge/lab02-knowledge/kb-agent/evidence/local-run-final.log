@@ -1,0 +1,15 @@
+{
+  "model": "hash-lexical-v1",
+  "dimension": 768,
+  "top_k": 4,
+  "in_base": 12,
+  "out_of_base": 2,
+  "hit_at_4": 1.0,
+  "mrr": 0.9027777777777778,
+  "correct_distance_max": 0.7619047164916992,
+  "outside_best_min": 0.6900346279144287,
+  "separable": false,
+  "threshold": 0.7619047164916992,
+  "missed_at_threshold": 0,
+  "false_accepts": 1
+}

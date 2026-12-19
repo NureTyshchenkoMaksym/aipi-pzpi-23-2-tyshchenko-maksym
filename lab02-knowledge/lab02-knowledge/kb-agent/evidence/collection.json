@@ -1,0 +1,40 @@
+{
+  "count": 32,
+  "metadata": {
+    "embedding_dim": 768,
+    "chunk_chars": 1000,
+    "index_schema": "chunk-v1",
+    "embedding_model": "hash-lexical-v1",
+    "distance_metric": "cosine"
+  },
+  "configuration": {
+    "hnsw": {
+      "space": "cosine",
+      "ef_construction": 100,
+      "ef_search": 100,
+      "max_neighbors": 16,
+      "resize_factor": 1.2,
+      "sync_threshold": 1000
+    },
+    "spann": null,
+    "embedding_function": null
+  },
+  "paths": [
+    "01-Ресурси й методи/DELETE та OPTIONS.md",
+    "01-Ресурси й методи/GET та HEAD.md",
+    "01-Ресурси й методи/POST PUT PATCH.md",
+    "01-Ресурси й методи/Ресурси та URI.md",
+    "02-Коди стану/Problem Details і помилки сервера.md",
+    "02-Коди стану/Конфлікт 409 і передумова 412.md",
+    "02-Коди стану/Помилки клієнта 400 401 403 404.md",
+    "02-Коди стану/Успішні відповіді 200 201 204.md",
+    "03-Версії й узгодженість/ETag та If-Match.md",
+    "03-Версії й узгодженість/Версії контракту API.md",
+    "03-Версії й узгодженість/Кешування та умовний GET.md",
+    "03-Версії й узгодженість/Сумісність і застарілі операції.md",
+    "04-OpenAPI і тестування/Автоматизація API тестів.md",
+    "04-OpenAPI і тестування/Параметри та пагінація каталогу.md",
+    "04-OpenAPI і тестування/Структура специфікації OpenAPI.md",
+    "04-OpenAPI і тестування/Схеми та перевірка даних.md"
+  ]
+}

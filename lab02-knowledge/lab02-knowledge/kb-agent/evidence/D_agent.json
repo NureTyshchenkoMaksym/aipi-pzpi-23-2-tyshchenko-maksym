@@ -1,0 +1,65 @@
+{
+  "model_kind": "scripted",
+  "state": {
+    "goal": "Як працює GraphQL subscription через WebSocket?",
+    "observations": [
+      {
+        "action": "search_knowledge",
+        "arguments": {
+          "query": "GraphQL subscription WebSocket"
+        },
+        "result": "NOT_FOUND: no fragment below distance threshold"
+      },
+      {
+        "action": "search_knowledge",
+        "arguments": {
+          "query": "GraphQL subscriptions websocket протокол"
+        },
+        "result": "NOT_FOUND: no fragment below distance threshold"
+      }
+    ],
+    "step": 3,
+    "llm_calls": 3,
+    "actions": 2,
+    "status": "FINISHED",
+    "answer": "У базі знань немає перевіреної відповіді."
+  },
+  "events": [
+    {
+      "step": 1,
+      "decision": {
+        "action": "search_knowledge",
+        "arguments": {
+          "query": "GraphQL subscription WebSocket"
+        },
+        "decision_summary": "Локальний контрольний сценарій"
+      },
+      "observation": "NOT_FOUND: no fragment below distance threshold"
+    },
+    {
+      "step": 2,
+      "decision": {
+        "action": "search_knowledge",
+        "arguments": {
+          "query": "GraphQL subscriptions websocket протокол"
+        },
+        "decision_summary": "Локальний контрольний сценарій"
+      },
+      "observation": "NOT_FOUND: no fragment below distance threshold"
+    },
+    {
+      "step": 3,
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "У базі знань немає перевіреної відповіді."
+        },
+        "decision_summary": "Локальний контрольний сценарій"
+      },
+      "observation": null
+    }
+  ],
+  "embedding_calls": 2,
+  "actual_llm_calls": 0,
+  "elapsed_s": 0.003522
+}

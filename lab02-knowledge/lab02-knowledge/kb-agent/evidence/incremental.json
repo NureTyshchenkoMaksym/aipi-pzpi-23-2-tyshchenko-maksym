@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "initial",
+    "added": 16,
+    "updated": 0,
+    "unchanged": 0,
+    "deleted": 0,
+    "chunks_written": 32,
+    "chunks_deleted": 0,
+    "embedding_batches": 16,
+    "total_chunks": 32
+  },
+  {
+    "stage": "unchanged",
+    "added": 0,
+    "updated": 0,
+    "unchanged": 16,
+    "deleted": 0,
+    "chunks_written": 0,
+    "chunks_deleted": 0,
+    "embedding_batches": 0,
+    "total_chunks": 32
+  },
+  {
+    "stage": "edit_one",
+    "note": "01-Ресурси й методи/DELETE та OPTIONS.md",
+    "added": 0,
+    "updated": 1,
+    "unchanged": 15,
+    "deleted": 0,
+    "chunks_written": 2,
+    "chunks_deleted": 0,
+    "embedding_batches": 1,
+    "total_chunks": 32
+  },
+  {
+    "stage": "delete_one",
+    "note": "01-Ресурси й методи/DELETE та OPTIONS.md",
+    "added": 0,
+    "updated": 0,
+    "unchanged": 15,
+    "deleted": 1,
+    "chunks_written": 0,
+    "chunks_deleted": 2,
+    "embedding_batches": 0,
+    "total_chunks": 30
+  }
+]

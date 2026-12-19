@@ -1,0 +1,7 @@
+[
+  {"id":"A","query":"Чим GET відрізняється від HEAD?","steps":[{"query":"GET HEAD читання HTTP"}],"expected":["01-Ресурси й методи/GET та HEAD.md"]},
+  {"id":"B","query":"Як обрати код помилки і формат тіла відповіді для конфлікту версій ресурсу?","steps":[{"query":"конфлікт 409 передумова 412 If-Match"},{"query":"Problem Details application/problem+json RFC 9457"}],"expected":["02-Коди стану/Конфлікт 409 і передумова 412.md","02-Коди стану/Problem Details і помилки сервера.md","03-Версії й узгодженість/ETag та If-Match.md"]},
+  {"id":"C","query":"Поясни всі сценарії перевірки POST PUT PATCH, включно з повторами.","steps":[{"query":"POST PUT PATCH ідемпотентність повтори"},"read_first"],"expected":["01-Ресурси й методи/POST PUT PATCH.md"]},
+  {"id":"D","query":"Як працює GraphQL subscription через WebSocket?","steps":[{"query":"GraphQL subscription WebSocket"},{"query":"GraphQL subscriptions websocket протокол"}],"expected":[]},
+  {"id":"E","query":"Які конкретні межі limit пропонує навчальне рішення RG-QA-01 для каталогу Retro Garage?","steps":[{"query":"RG-QA-01 limit мінімум максимум пагінація каталогу"}],"expected":["04-OpenAPI і тестування/Параметри та пагінація каталогу.md"]}
+]

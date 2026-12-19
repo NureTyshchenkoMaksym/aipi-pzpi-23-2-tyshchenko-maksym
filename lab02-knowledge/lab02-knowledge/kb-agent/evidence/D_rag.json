@@ -1,0 +1,12 @@
+{
+  "model_kind": "scripted-extractive",
+  "answer": "У базі знань немає перевіреної відповіді.",
+  "events": [
+    {
+      "observation": "NOT_FOUND: no fragment below distance threshold"
+    }
+  ],
+  "actual_llm_calls": 0,
+  "embedding_calls": 1,
+  "elapsed_s": 0.00185
+}
