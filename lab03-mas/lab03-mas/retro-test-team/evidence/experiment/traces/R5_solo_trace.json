@@ -1,0 +1,100 @@
+{
+  "state": {
+    "result": {
+      "feature": "Пошук у каталозі",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Мінімум",
+          "category": "boundary",
+          "input": "GET /products?q=ab",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200."
+        },
+        {
+          "id": "TC-02",
+          "title": "Максимум",
+          "category": "boundary",
+          "input": "GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200."
+        },
+        {
+          "id": "TC-03",
+          "title": "Порожній запит",
+          "category": "negative",
+          "input": "GET /products?q=",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-04",
+          "title": "Один символ",
+          "category": "negative",
+          "input": "GET /products?q=a",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-05",
+          "title": "Понад максимум",
+          "category": "negative",
+          "input": "GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-06",
+          "title": "Немає збігів",
+          "category": "positive",
+          "input": "GET /products?q=nomatch; відсутність відповідного товару підтверджено",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; порожній список."
+        }
+      ]
+    },
+    "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Пошук у каталозі\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Мінімум (boundary)\nВхід: GET /products?q=ab\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200.\n\n### TC-02 — Максимум (boundary)\nВхід: GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200.\n\n### TC-03 — Порожній запит (negative)\nВхід: GET /products?q=\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-04 — Один символ (negative)\nВхід: GET /products?q=a\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Понад максимум (negative)\nВхід: GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-06 — Немає збігів (positive)\nВхід: GET /products?q=nomatch; відсутність відповідного товару підтверджено\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; порожній список.\n\n## Рішення\nСтатус: single_call; чернеток: 1."
+  },
+  "trace": [
+    {
+      "t": 0.002733,
+      "author": "solo_test_designer",
+      "node": "solo_test_designer@1",
+      "route": null,
+      "text": "{\"feature\": \"Пошук у каталозі\", \"assumptions\": [\"Умовний навчальний API; використовувати тестові дані.\"], \"cases\": [{\"id\": \"TC-01\", \"title\": \"Мінімум\", \"category\": \"boundary\", \"input\": \"GET /products?q=ab\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200.\"}, {\"id\": \"TC-02\", \"title\": \"Максимум\", \"category\": \"boundary\", \"input\": \"GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200.\"}, {\"id\": \"TC-03\", \"title\": \"Порожній запит\", \"category\": \"negative\", \"input\": \"GET /products?q=\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-04\", \"title\": \"Один символ\", \"category\": \"negative\", \"input\": \"GET /products?q=a\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-05\", \"title\": \"Понад максимум\", \"category\": \"negative\", \"input\": \"GET /products?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-06\", \"title\": \"Немає збігів\", \"category\": \"positive\", \"input\": \"GET /products?q=nomatch; відсутність відповідного товару підтверджено\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200; порожній список.\"}]}",
+      "usage_total_tokens": null
+    }
+  ],
+  "calls": {
+    "solo_test_designer": 1
+  },
+  "tokens": null,
+  "seconds": 0.003356,
+  "mode": "scripted",
+  "model": "scripted-fixture",
+  "fixture_calls": [
+    "SOLO"
+  ],
+  "peak_fixture_concurrency": 1
+}

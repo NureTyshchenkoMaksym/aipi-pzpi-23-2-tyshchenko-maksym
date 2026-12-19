@@ -1,0 +1,17 @@
+# Local prototype layout; CLI scaffold was blocked by cloud credential verification.
+name: "retro-test-team"
+acli_version: "1.18.1"
+agent_directory: "app"
+region: "us-east1"
+base_template: "adk"
+generated_at: "2026-12-19"
+language: "python"
+framework: "adk"
+create_params:
+  root_agent_name: "retro_test_team"
+  app_name: "app"
+  deployment_target: "none"
+  session_type: "none"
+  cicd_runner: "none"
+  agent_gateway: false
+  agent_guidance_filename: "AGENTS.md"

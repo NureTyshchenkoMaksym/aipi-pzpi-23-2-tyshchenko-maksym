@@ -1,0 +1,3 @@
+.gitignore:1:.env	retro-test-team/.env
+.gitignore:4:.venv/	retro-test-team/.venv/
+.gitignore:5:runs/	retro-test-team/runs/

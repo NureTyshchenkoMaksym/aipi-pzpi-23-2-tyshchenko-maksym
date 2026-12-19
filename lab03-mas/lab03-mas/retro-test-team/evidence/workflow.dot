@@ -1,0 +1,34 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", margin=.05, nodesep=.35, ranksep=.42, splines=polyline, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#587181", fillcolor="#e8eff3", margin=".16,.10"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#59636c", arrowsize=.70];
+ start [label="START",shape=oval,fillcolor="#f2f2f2"];
+ intake [label="intake\nперевірка запиту"];
+ reject [label="reject\nвідхилення",fillcolor="#fce8e6"];
+ author [label="test_author\nгенератор тест-кейсів",fillcolor="#dbe8dc",color="#3d7452"];
+ fmt [label="format_check\nсхема + унікальні ID"];
+ cov [label="coverage_reviewer\nпокриття вимоги",fillcolor="#dbe8dc",color="#3d7452"];
+ con [label="contract_reviewer\nконтракт і відтворюваність",fillcolor="#dbe8dc",color="#3d7452"];
+ join [label="reviews: JoinNode",shape=diamond,fillcolor="#faf1d2",color="#99773c"];
+ check [label="review_check\nконтракти й ID"];
+ lead [label="review_lead\nAPPROVE / REVISE",fillcolor="#dbe8dc",color="#3d7452"];
+ gate [label="gate\nліміт чернеток = 3"];
+ publish [label="publish\nпідсумковий звіт"];
+ start -> intake
+ intake -> reject [label="reject"];
+ intake -> author [label="ok"];
+ author -> fmt;
+ fmt -> author [label="fix",color="#a2722f",constraint=false];
+ fmt -> cov [label="ok"];
+ fmt -> con [label="ok"];
+ fmt -> publish [label="blocked",color="#a75c58",constraint=false];
+ {rank=same;cov;con}
+ cov -> join; con -> join;
+ join -> check;
+ check -> author [label="fix",color="#a2722f",constraint=false];
+ check -> publish [label="blocked",color="#a75c58",constraint=false];
+ check -> lead [label="ok"];
+ lead -> gate;
+ gate -> author [label="revise",color="#a2722f",constraint=false];
+ gate -> publish [label="publish"];
+}

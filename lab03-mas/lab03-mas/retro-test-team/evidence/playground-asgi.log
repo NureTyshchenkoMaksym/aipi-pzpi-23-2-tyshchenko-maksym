@@ -1,0 +1,11 @@
+Local session storage is disabled; using in-memory session service. Set --session_service_uri for production deployments.
+Local artifact storage is disabled; using in-memory artifact service. Set --artifact_service_uri for production deployments.
+Skipping missing token usage metadata for agent test_author and model scripted-fixture
+Skipping missing token usage metadata for agent coverage_reviewer and model scripted-fixture
+Skipping missing token usage metadata for agent contract_reviewer and model scripted-fixture
+Skipping missing token usage metadata for agent review_lead and model scripted-fixture
+GET /: 200 HTML: True
+GET /list-apps: 200 ["app"]
+POST session: 200
+POST /run: 200
+Final state: approved cases: 6 events: 10

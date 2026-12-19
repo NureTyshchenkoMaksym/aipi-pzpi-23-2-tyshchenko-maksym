@@ -1,0 +1,89 @@
+{
+  "state": {
+    "result": {
+      "feature": "Додавання до кошика",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Мінімум",
+          "category": "boundary",
+          "input": "POST /cart/items {productId:42,quantity:1}; 42 існує",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 201; у кошику 1 одиниця товару 42."
+        },
+        {
+          "id": "TC-02",
+          "title": "Максимум",
+          "category": "boundary",
+          "input": "POST /cart/items {productId:42,quantity:5}; 42 існує",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 201; у кошику 5 одиниць товару 42."
+        },
+        {
+          "id": "TC-03",
+          "title": "Нуль",
+          "category": "negative",
+          "input": "POST /cart/items {productId:42,quantity:0}",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-04",
+          "title": "Понад максимум",
+          "category": "negative",
+          "input": "POST /cart/items {productId:42,quantity:6}",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-05",
+          "title": "Невідомий товар",
+          "category": "negative",
+          "input": "POST /cart/items {productId:999,quantity:1}; 999 відсутній",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 404."
+        }
+      ]
+    },
+    "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Додавання до кошика\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Мінімум (boundary)\nВхід: POST /cart/items {productId:42,quantity:1}; 42 існує\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 201; у кошику 1 одиниця товару 42.\n\n### TC-02 — Максимум (boundary)\nВхід: POST /cart/items {productId:42,quantity:5}; 42 існує\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 201; у кошику 5 одиниць товару 42.\n\n### TC-03 — Нуль (negative)\nВхід: POST /cart/items {productId:42,quantity:0}\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-04 — Понад максимум (negative)\nВхід: POST /cart/items {productId:42,quantity:6}\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Невідомий товар (negative)\nВхід: POST /cart/items {productId:999,quantity:1}; 999 відсутній\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 404.\n\n## Рішення\nСтатус: single_call; чернеток: 1."
+  },
+  "trace": [
+    {
+      "t": 0.002357,
+      "author": "solo_test_designer",
+      "node": "solo_test_designer@1",
+      "route": null,
+      "text": "{\"feature\": \"Додавання до кошика\", \"assumptions\": [\"Умовний навчальний API; використовувати тестові дані.\"], \"cases\": [{\"id\": \"TC-01\", \"title\": \"Мінімум\", \"category\": \"boundary\", \"input\": \"POST /cart/items {productId:42,quantity:1}; 42 існує\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 201; у кошику 1 одиниця товару 42.\"}, {\"id\": \"TC-02\", \"title\": \"Максимум\", \"category\": \"boundary\", \"input\": \"POST /cart/items {productId:42,quantity:5}; 42 існує\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 201; у кошику 5 одиниць товару 42.\"}, {\"id\": \"TC-03\", \"title\": \"Нуль\", \"category\": \"negative\", \"input\": \"POST /cart/items {productId:42,quantity:0}\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-04\", \"title\": \"Понад максимум\", \"category\": \"negative\", \"input\": \"POST /cart/items {productId:42,quantity:6}\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-05\", \"title\": \"Невідомий товар\", \"category\": \"negative\", \"input\": \"POST /cart/items {productId:999,quantity:1}; 999 відсутній\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 404.\"}]}",
+      "usage_total_tokens": null
+    }
+  ],
+  "calls": {
+    "solo_test_designer": 1
+  },
+  "tokens": null,
+  "seconds": 0.002953,
+  "mode": "scripted",
+  "model": "scripted-fixture",
+  "fixture_calls": [
+    "SOLO"
+  ],
+  "peak_fixture_concurrency": 1
+}

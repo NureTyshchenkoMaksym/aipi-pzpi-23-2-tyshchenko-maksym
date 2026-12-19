@@ -1,0 +1,11 @@
+id,system,mode,cases,categories,format_issues,drafts,stop_reason,model_events,fixture_calls,tokens,seconds,quality_0_2
+R1,team,scripted,6,3,0,3,approved,9,9,,0.063195,
+R1,solo,scripted,6,3,0,1,single_call,1,1,,0.00334,
+R2,team,scripted,5,2,0,1,approved,4,4,,0.012915,
+R2,solo,scripted,5,2,0,1,single_call,1,1,,0.002953,
+R3,team,scripted,4,3,0,1,approved,4,4,,0.012558,
+R3,solo,scripted,4,3,0,1,single_call,1,1,,0.002927,
+R4,team,scripted,4,3,0,1,approved,4,4,,0.013295,
+R4,solo,scripted,4,3,0,1,single_call,1,1,,0.002881,
+R5,team,scripted,6,3,0,1,approved,4,4,,0.013212,
+R5,solo,scripted,6,3,0,1,single_call,1,1,,0.003356,

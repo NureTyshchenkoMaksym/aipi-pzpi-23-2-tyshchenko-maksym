@@ -1,0 +1,234 @@
+{
+  "state": {
+    "request": "Навчальна вимога редагування товару: PUT /products/42 з If-Match актуального ETag змінює назву і повертає 200; застарілий ETag — 412; відсутній If-Match — 428; неавторизований користувач — 401.",
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "review_issues": [],
+    "suite": {
+      "feature": "Оновлення товару з ETag",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Актуальний ETag",
+          "category": "positive",
+          "input": "PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; авторизований; поточний \"v2\"",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200 і назву змінено на Vintage wheel."
+        },
+        {
+          "id": "TC-02",
+          "title": "Застарілий ETag",
+          "category": "negative",
+          "input": "PUT /products/42; If-Match: \"v1\"; поточний \"v2\"; name=Vintage wheel; авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 412; назву не змінено."
+        },
+        {
+          "id": "TC-03",
+          "title": "Без передумови",
+          "category": "negative",
+          "input": "PUT /products/42; без If-Match; name=Vintage wheel; авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 428."
+        },
+        {
+          "id": "TC-04",
+          "title": "Без автентифікації",
+          "category": "permission",
+          "input": "PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; без автентифікації",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 401."
+        }
+      ]
+    },
+    "coverage_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "contract_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Оновлення товару з ETag\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Актуальний ETag (positive)\nВхід: PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; авторизований; поточний \"v2\"\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200 і назву змінено на Vintage wheel.\n\n### TC-02 — Застарілий ETag (negative)\nВхід: PUT /products/42; If-Match: \"v1\"; поточний \"v2\"; name=Vintage wheel; авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 412; назву не змінено.\n\n### TC-03 — Без передумови (negative)\nВхід: PUT /products/42; без If-Match; name=Vintage wheel; авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 428.\n\n### TC-04 — Без автентифікації (permission)\nВхід: PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; без автентифікації\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 401.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+    "result": {
+      "feature": "Оновлення товару з ETag",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Актуальний ETag",
+          "category": "positive",
+          "input": "PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; авторизований; поточний \"v2\"",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200 і назву змінено на Vintage wheel."
+        },
+        {
+          "id": "TC-02",
+          "title": "Застарілий ETag",
+          "category": "negative",
+          "input": "PUT /products/42; If-Match: \"v1\"; поточний \"v2\"; name=Vintage wheel; авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 412; назву не змінено."
+        },
+        {
+          "id": "TC-03",
+          "title": "Без передумови",
+          "category": "negative",
+          "input": "PUT /products/42; без If-Match; name=Vintage wheel; авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 428."
+        },
+        {
+          "id": "TC-04",
+          "title": "Без автентифікації",
+          "category": "permission",
+          "input": "PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; без автентифікації",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 401."
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "t": 0.000881,
+      "author": "retro_test_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.003373,
+      "author": "test_author",
+      "node": "test_author@1",
+      "route": null,
+      "text": "{\"feature\": \"Оновлення товару з ETag\", \"assumptions\": [\"Умовний навчальний API; використовувати тестові дані.\"], \"cases\": [{\"id\": \"TC-01\", \"title\": \"Актуальний ETag\", \"category\": \"positive\", \"input\": \"PUT /products/42; If-Match: \\\"v2\\\"; name=Vintage wheel; авторизований; поточний \\\"v2\\\"\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200 і назву змінено на Vintage wheel.\"}, {\"id\": \"TC-02\", \"title\": \"Застарілий ETag\", \"category\": \"negative\", \"input\": \"PUT /products/42; If-Match: \\\"v1\\\"; поточний \\\"v2\\\"; name=Vintage wheel; авторизований\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 412; назву не змінено.\"}, {\"id\": \"TC-03\", \"title\": \"Без передумови\", \"category\": \"negative\", \"input\": \"PUT /products/42; без If-Match; name=Vintage wheel; авторизований\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 428.\"}, {\"id\": \"TC-04\", \"title\": \"Без автентифікації\", \"category\": \"permission\", \"input\": \"PUT /products/42; If-Match: \\\"v2\\\"; name=Vintage wheel; без автентифікації\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 401.\"}]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.004049,
+      "author": "retro_test_team",
+      "node": "format_check@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.00729,
+      "author": "coverage_reviewer",
+      "node": "coverage_reviewer@1",
+      "route": null,
+      "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.007341,
+      "author": "contract_reviewer",
+      "node": "contract_reviewer@1",
+      "route": null,
+      "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.008267,
+      "author": "retro_test_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.008669,
+      "author": "retro_test_team",
+      "node": "review_check@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.010943,
+      "author": "review_lead",
+      "node": "review_lead@1",
+      "route": null,
+      "text": "{\"decision\": \"APPROVE\", \"comments\": []}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.011588,
+      "author": "retro_test_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.012122,
+      "author": "retro_test_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Оновлення товару з ETag\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Актуальний ETag (positive)\nВхід: PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; авторизований; поточний \"v2\"\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200 і назву змінено на Vintage wheel.\n\n### TC-02 — Застарілий ETag (negative)\nВхід: PUT /products/42; If-Match: \"v1\"; поточний \"v2\"; name=Vintage wheel; авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 412; назву не змінено.\n\n### TC-03 — Без передумови (negative)\nВхід: PUT /products/42; без If-Match; name=Vintage wheel; авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 428.\n\n### TC-04 — Без автентифікації (permission)\nВхід: PUT /products/42; If-Match: \"v2\"; name=Vintage wheel; без автентифікації\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 401.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+      "usage_total_tokens": null
+    }
+  ],
+  "calls": {
+    "test_author": 1,
+    "coverage_reviewer": 1,
+    "contract_reviewer": 1,
+    "review_lead": 1
+  },
+  "tokens": null,
+  "seconds": 0.012558,
+  "mode": "scripted",
+  "model": "scripted-fixture",
+  "fixture_calls": [
+    "AUTHOR",
+    "COVERAGE",
+    "CONTRACT",
+    "LEAD"
+  ],
+  "peak_fixture_concurrency": 2
+}

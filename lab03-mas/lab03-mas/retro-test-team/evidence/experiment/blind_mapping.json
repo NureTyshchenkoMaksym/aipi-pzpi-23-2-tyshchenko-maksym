@@ -1,0 +1,42 @@
+{
+  "B01": {
+    "id": "R2",
+    "system": "team"
+  },
+  "B02": {
+    "id": "R2",
+    "system": "solo"
+  },
+  "B03": {
+    "id": "R1",
+    "system": "team"
+  },
+  "B04": {
+    "id": "R4",
+    "system": "solo"
+  },
+  "B05": {
+    "id": "R4",
+    "system": "team"
+  },
+  "B06": {
+    "id": "R1",
+    "system": "solo"
+  },
+  "B07": {
+    "id": "R3",
+    "system": "team"
+  },
+  "B08": {
+    "id": "R5",
+    "system": "team"
+  },
+  "B09": {
+    "id": "R3",
+    "system": "solo"
+  },
+  "B10": {
+    "id": "R5",
+    "system": "solo"
+  }
+}

@@ -1,0 +1,61 @@
+Skipping missing token usage metadata for agent test_author and model scripted-fixture
+Skipping missing token usage metadata for agent coverage_reviewer and model scripted-fixture
+Skipping missing token usage metadata for agent contract_reviewer and model scripted-fixture
+Skipping missing token usage metadata for agent review_lead and model scripted-fixture
+# Набір тест-кейсів Retro Garage
+
+Об'єкт: Пагінація каталогу
+
+## Припущення
+- Контракт наведено в навчальній вимозі; реальний API не викликається.
+
+## Тест-кейси
+
+### TC-01 — Валідне значення (positive)
+Вхід: GET /products?limit=10
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 200; до 10 записів.
+
+### TC-02 — Мінімум (boundary)
+Вхід: GET /products?limit=1
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 200; до 1 запису.
+
+### TC-03 — Максимум (boundary)
+Вхід: GET /products?limit=100
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 200; до 100 записів.
+
+### TC-04 — Нижче мінімуму (negative)
+Вхід: GET /products?limit=0
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 400.
+
+### TC-05 — Вище максимуму (negative)
+Вхід: GET /products?limit=101
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 400.
+
+### TC-06 — За замовчуванням (positive)
+Вхід: GET /products без limit
+Кроки:
+1. Надіслати зазначений HTTP-запит.
+2. Перевірити відповідь API.
+Очікуваний результат: HTTP 200; до 20 записів.
+
+## Рішення
+Статус: approved; чернеток: 1.
+coverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}
+contract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}
+verdict: {'decision': 'APPROVE', 'comments': []}
+Mode=scripted; calls={'test_author': 1, 'coverage_reviewer': 1, 'contract_reviewer': 1, 'review_lead': 1}; tokens=None; seconds=0.043242; saved=evidence/happy

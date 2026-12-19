@@ -1,0 +1,902 @@
+{
+  "mode": "scripted-ASGI",
+  "home": 200,
+  "apps": [
+    "app"
+  ],
+  "run": 200,
+  "event_count": 10,
+  "final_state": {
+    "request": "Навчальна вимога каталогу: GET /products приймає limit 1–100 (за замовчуванням 20); неправильні значення повертають 400, правильні — 200.",
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "review_issues": [],
+    "suite": {
+      "feature": "Пагінація каталогу",
+      "assumptions": [
+        "Контракт наведено в навчальній вимозі; реальний API не викликається."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Валідне значення",
+          "category": "positive",
+          "input": "GET /products?limit=10",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 10 записів."
+        },
+        {
+          "id": "TC-02",
+          "title": "Мінімум",
+          "category": "boundary",
+          "input": "GET /products?limit=1",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 1 запису."
+        },
+        {
+          "id": "TC-03",
+          "title": "Максимум",
+          "category": "boundary",
+          "input": "GET /products?limit=100",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 100 записів."
+        },
+        {
+          "id": "TC-04",
+          "title": "Нижче мінімуму",
+          "category": "negative",
+          "input": "GET /products?limit=0",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-05",
+          "title": "Вище максимуму",
+          "category": "negative",
+          "input": "GET /products?limit=101",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-06",
+          "title": "За замовчуванням",
+          "category": "positive",
+          "input": "GET /products без limit",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 20 записів."
+        }
+      ]
+    },
+    "coverage_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "contract_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Пагінація каталогу\n\n## Припущення\n- Контракт наведено в навчальній вимозі; реальний API не викликається.\n\n## Тест-кейси\n\n### TC-01 — Валідне значення (positive)\nВхід: GET /products?limit=10\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 10 записів.\n\n### TC-02 — Мінімум (boundary)\nВхід: GET /products?limit=1\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 1 запису.\n\n### TC-03 — Максимум (boundary)\nВхід: GET /products?limit=100\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 100 записів.\n\n### TC-04 — Нижче мінімуму (negative)\nВхід: GET /products?limit=0\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Вище максимуму (negative)\nВхід: GET /products?limit=101\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-06 — За замовчуванням (positive)\nВхід: GET /products без limit\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 20 записів.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+    "result": {
+      "feature": "Пагінація каталогу",
+      "assumptions": [
+        "Контракт наведено в навчальній вимозі; реальний API не викликається."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Валідне значення",
+          "category": "positive",
+          "input": "GET /products?limit=10",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 10 записів."
+        },
+        {
+          "id": "TC-02",
+          "title": "Мінімум",
+          "category": "boundary",
+          "input": "GET /products?limit=1",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 1 запису."
+        },
+        {
+          "id": "TC-03",
+          "title": "Максимум",
+          "category": "boundary",
+          "input": "GET /products?limit=100",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 100 записів."
+        },
+        {
+          "id": "TC-04",
+          "title": "Нижче мінімуму",
+          "category": "negative",
+          "input": "GET /products?limit=0",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-05",
+          "title": "Вище максимуму",
+          "category": "negative",
+          "input": "GET /products?limit=101",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 400."
+        },
+        {
+          "id": "TC-06",
+          "title": "За замовчуванням",
+          "category": "positive",
+          "input": "GET /products без limit",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200; до 20 записів."
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "143d70bb-c43f-4357-81fb-a6a9f2de8cd5",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {
+          "request": "Навчальна вимога каталогу: GET /products приймає limit 1–100 (за замовчуванням 20); неправильні значення повертають 400, правильні — 200.",
+          "drafts": 0,
+          "feedback": "",
+          "format_issues": [],
+          "review_issues": [],
+          "suite": {},
+          "coverage_review": {},
+          "contract_review": {},
+          "verdict": {},
+          "stop_reason": "",
+          "report": "",
+          "result": {}
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {},
+        "route": "ok"
+      },
+      "output": "Навчальна вимога каталогу: GET /products приймає limit 1–100 (за замовчуванням 20); неправильні значення повертають 400, правильні — 200.",
+      "nodeInfo": {
+        "path": "retro_test_team@1/intake@1",
+        "outputFor": [
+          "retro_test_team@1/intake@1"
+        ]
+      },
+      "timestamp": 1797677472.4403799
+    },
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"feature\": \"Пагінація каталогу\", \"assumptions\": [\"Контракт наведено в навчальній вимозі; реальний API не викликається.\"], \"cases\": [{\"id\": \"TC-01\", \"title\": \"Валідне значення\", \"category\": \"positive\", \"input\": \"GET /products?limit=10\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200; до 10 записів.\"}, {\"id\": \"TC-02\", \"title\": \"Мінімум\", \"category\": \"boundary\", \"input\": \"GET /products?limit=1\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200; до 1 запису.\"}, {\"id\": \"TC-03\", \"title\": \"Максимум\", \"category\": \"boundary\", \"input\": \"GET /products?limit=100\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200; до 100 записів.\"}, {\"id\": \"TC-04\", \"title\": \"Нижче мінімуму\", \"category\": \"negative\", \"input\": \"GET /products?limit=0\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-05\", \"title\": \"Вище максимуму\", \"category\": \"negative\", \"input\": \"GET /products?limit=101\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 400.\"}, {\"id\": \"TC-06\", \"title\": \"За замовчуванням\", \"category\": \"positive\", \"input\": \"GET /products без limit\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200; до 20 записів.\"}]}"
+          }
+        ],
+        "role": "model"
+      },
+      "id": "0005c1dc-4d78-45ce-b860-d22300339452",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "test_author",
+      "actions": {
+        "stateDelta": {
+          "suite": {
+            "feature": "Пагінація каталогу",
+            "assumptions": [
+              "Контракт наведено в навчальній вимозі; реальний API не викликається."
+            ],
+            "cases": [
+              {
+                "id": "TC-01",
+                "title": "Валідне значення",
+                "category": "positive",
+                "input": "GET /products?limit=10",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 10 записів."
+              },
+              {
+                "id": "TC-02",
+                "title": "Мінімум",
+                "category": "boundary",
+                "input": "GET /products?limit=1",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 1 запису."
+              },
+              {
+                "id": "TC-03",
+                "title": "Максимум",
+                "category": "boundary",
+                "input": "GET /products?limit=100",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 100 записів."
+              },
+              {
+                "id": "TC-04",
+                "title": "Нижче мінімуму",
+                "category": "negative",
+                "input": "GET /products?limit=0",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-05",
+                "title": "Вище максимуму",
+                "category": "negative",
+                "input": "GET /products?limit=101",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-06",
+                "title": "За замовчуванням",
+                "category": "positive",
+                "input": "GET /products без limit",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 20 записів."
+              }
+            ]
+          }
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": {
+        "feature": "Пагінація каталогу",
+        "assumptions": [
+          "Контракт наведено в навчальній вимозі; реальний API не викликається."
+        ],
+        "cases": [
+          {
+            "id": "TC-01",
+            "title": "Валідне значення",
+            "category": "positive",
+            "input": "GET /products?limit=10",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 10 записів."
+          },
+          {
+            "id": "TC-02",
+            "title": "Мінімум",
+            "category": "boundary",
+            "input": "GET /products?limit=1",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 1 запису."
+          },
+          {
+            "id": "TC-03",
+            "title": "Максимум",
+            "category": "boundary",
+            "input": "GET /products?limit=100",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 100 записів."
+          },
+          {
+            "id": "TC-04",
+            "title": "Нижче мінімуму",
+            "category": "negative",
+            "input": "GET /products?limit=0",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 400."
+          },
+          {
+            "id": "TC-05",
+            "title": "Вище максимуму",
+            "category": "negative",
+            "input": "GET /products?limit=101",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 400."
+          },
+          {
+            "id": "TC-06",
+            "title": "За замовчуванням",
+            "category": "positive",
+            "input": "GET /products без limit",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 20 записів."
+          }
+        ]
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/test_author@1",
+        "outputFor": [
+          "retro_test_team@1/test_author@1"
+        ]
+      },
+      "timestamp": 1797677472.467911
+    },
+    {
+      "id": "f74e157e-35df-453f-8e74-54350669524b",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {
+          "drafts": 1,
+          "suite": {
+            "feature": "Пагінація каталогу",
+            "assumptions": [
+              "Контракт наведено в навчальній вимозі; реальний API не викликається."
+            ],
+            "cases": [
+              {
+                "id": "TC-01",
+                "title": "Валідне значення",
+                "category": "positive",
+                "input": "GET /products?limit=10",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 10 записів."
+              },
+              {
+                "id": "TC-02",
+                "title": "Мінімум",
+                "category": "boundary",
+                "input": "GET /products?limit=1",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 1 запису."
+              },
+              {
+                "id": "TC-03",
+                "title": "Максимум",
+                "category": "boundary",
+                "input": "GET /products?limit=100",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 100 записів."
+              },
+              {
+                "id": "TC-04",
+                "title": "Нижче мінімуму",
+                "category": "negative",
+                "input": "GET /products?limit=0",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-05",
+                "title": "Вище максимуму",
+                "category": "negative",
+                "input": "GET /products?limit=101",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-06",
+                "title": "За замовчуванням",
+                "category": "positive",
+                "input": "GET /products без limit",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 20 записів."
+              }
+            ]
+          },
+          "coverage_review": {},
+          "contract_review": {},
+          "verdict": {},
+          "review_issues": [],
+          "result": {},
+          "format_issues": []
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {},
+        "route": "ok"
+      },
+      "output": {
+        "feature": "Пагінація каталогу",
+        "assumptions": [
+          "Контракт наведено в навчальній вимозі; реальний API не викликається."
+        ],
+        "cases": [
+          {
+            "id": "TC-01",
+            "title": "Валідне значення",
+            "category": "positive",
+            "input": "GET /products?limit=10",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 10 записів."
+          },
+          {
+            "id": "TC-02",
+            "title": "Мінімум",
+            "category": "boundary",
+            "input": "GET /products?limit=1",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 1 запису."
+          },
+          {
+            "id": "TC-03",
+            "title": "Максимум",
+            "category": "boundary",
+            "input": "GET /products?limit=100",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 100 записів."
+          },
+          {
+            "id": "TC-04",
+            "title": "Нижче мінімуму",
+            "category": "negative",
+            "input": "GET /products?limit=0",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 400."
+          },
+          {
+            "id": "TC-05",
+            "title": "Вище максимуму",
+            "category": "negative",
+            "input": "GET /products?limit=101",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 400."
+          },
+          {
+            "id": "TC-06",
+            "title": "За замовчуванням",
+            "category": "positive",
+            "input": "GET /products без limit",
+            "steps": [
+              "Надіслати зазначений HTTP-запит.",
+              "Перевірити відповідь API."
+            ],
+            "expected": "HTTP 200; до 20 записів."
+          }
+        ]
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/format_check@1",
+        "outputFor": [
+          "retro_test_team@1/format_check@1"
+        ]
+      },
+      "timestamp": 1797677472.4697847
+    },
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}"
+          }
+        ],
+        "role": "model"
+      },
+      "id": "745b5bdc-46ea-407c-8d95-5b3f4e895d32",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "coverage_reviewer",
+      "actions": {
+        "stateDelta": {
+          "coverage_review": {
+            "score": 5,
+            "missing": [],
+            "case_ids": [
+              "TC-01",
+              "TC-02"
+            ]
+          }
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": {
+        "score": 5,
+        "missing": [],
+        "case_ids": [
+          "TC-01",
+          "TC-02"
+        ]
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/coverage_reviewer@1",
+        "outputFor": [
+          "retro_test_team@1/coverage_reviewer@1"
+        ]
+      },
+      "branch": "coverage_reviewer@1",
+      "timestamp": 1797677472.4726706
+    },
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}"
+          }
+        ],
+        "role": "model"
+      },
+      "id": "d3fe8130-844a-44d8-818f-f44cb1fe4e65",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "contract_reviewer",
+      "actions": {
+        "stateDelta": {
+          "contract_review": {
+            "score": 5,
+            "missing": [],
+            "case_ids": [
+              "TC-01",
+              "TC-02"
+            ]
+          }
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": {
+        "score": 5,
+        "missing": [],
+        "case_ids": [
+          "TC-01",
+          "TC-02"
+        ]
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/contract_reviewer@1",
+        "outputFor": [
+          "retro_test_team@1/contract_reviewer@1"
+        ]
+      },
+      "branch": "contract_reviewer@1",
+      "timestamp": 1797677472.4746587
+    },
+    {
+      "id": "a88ce45f-8d02-481b-b122-ba1ea4f0ce1c",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {},
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": {
+        "contract_reviewer": {
+          "score": 5,
+          "missing": [],
+          "case_ids": [
+            "TC-01",
+            "TC-02"
+          ]
+        },
+        "coverage_reviewer": {
+          "score": 5,
+          "missing": [],
+          "case_ids": [
+            "TC-01",
+            "TC-02"
+          ]
+        }
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/reviews@1",
+        "outputFor": [
+          "retro_test_team@1/reviews@1"
+        ]
+      },
+      "timestamp": 1797677472.4754694
+    },
+    {
+      "id": "8e6877a8-6e47-4b9b-bdf0-afd7f27d3833",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {
+          "review_issues": []
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {},
+        "route": "ok"
+      },
+      "output": {
+        "contract_reviewer": {
+          "score": 5,
+          "missing": [],
+          "case_ids": [
+            "TC-01",
+            "TC-02"
+          ]
+        },
+        "coverage_reviewer": {
+          "score": 5,
+          "missing": [],
+          "case_ids": [
+            "TC-01",
+            "TC-02"
+          ]
+        }
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/review_check@1",
+        "outputFor": [
+          "retro_test_team@1/review_check@1"
+        ]
+      },
+      "timestamp": 1797677472.475966
+    },
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decision\": \"APPROVE\", \"comments\": []}"
+          }
+        ],
+        "role": "model"
+      },
+      "id": "ded48581-c663-40c4-9a48-1a89b3ba6b94",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "review_lead",
+      "actions": {
+        "stateDelta": {
+          "verdict": {
+            "decision": "APPROVE",
+            "comments": []
+          }
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": {
+        "decision": "APPROVE",
+        "comments": []
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/review_lead@1",
+        "outputFor": [
+          "retro_test_team@1/review_lead@1"
+        ]
+      },
+      "timestamp": 1797677472.4783628
+    },
+    {
+      "id": "c902cc72-0d29-4fa8-9f52-9428eb222bf1",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {
+          "verdict": {
+            "decision": "APPROVE",
+            "comments": []
+          },
+          "stop_reason": "approved"
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {},
+        "route": "publish"
+      },
+      "output": {
+        "decision": "APPROVE",
+        "comments": []
+      },
+      "nodeInfo": {
+        "path": "retro_test_team@1/gate@1",
+        "outputFor": [
+          "retro_test_team@1/gate@1"
+        ]
+      },
+      "timestamp": 1797677472.4791868
+    },
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Пагінація каталогу\n\n## Припущення\n- Контракт наведено в навчальній вимозі; реальний API не викликається.\n\n## Тест-кейси\n\n### TC-01 — Валідне значення (positive)\nВхід: GET /products?limit=10\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 10 записів.\n\n### TC-02 — Мінімум (boundary)\nВхід: GET /products?limit=1\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 1 запису.\n\n### TC-03 — Максимум (boundary)\nВхід: GET /products?limit=100\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 100 записів.\n\n### TC-04 — Нижче мінімуму (negative)\nВхід: GET /products?limit=0\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Вище максимуму (negative)\nВхід: GET /products?limit=101\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-06 — За замовчуванням (positive)\nВхід: GET /products без limit\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 20 записів.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}"
+          }
+        ],
+        "role": "user"
+      },
+      "id": "1bea5f5c-596e-493a-9ee4-e542dda6cbed",
+      "invocationId": "e-bf632319-2b27-4793-bce6-c1b1106ceafa",
+      "author": "retro_test_team",
+      "actions": {
+        "stateDelta": {
+          "result": {
+            "feature": "Пагінація каталогу",
+            "assumptions": [
+              "Контракт наведено в навчальній вимозі; реальний API не викликається."
+            ],
+            "cases": [
+              {
+                "id": "TC-01",
+                "title": "Валідне значення",
+                "category": "positive",
+                "input": "GET /products?limit=10",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 10 записів."
+              },
+              {
+                "id": "TC-02",
+                "title": "Мінімум",
+                "category": "boundary",
+                "input": "GET /products?limit=1",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 1 запису."
+              },
+              {
+                "id": "TC-03",
+                "title": "Максимум",
+                "category": "boundary",
+                "input": "GET /products?limit=100",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 100 записів."
+              },
+              {
+                "id": "TC-04",
+                "title": "Нижче мінімуму",
+                "category": "negative",
+                "input": "GET /products?limit=0",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-05",
+                "title": "Вище максимуму",
+                "category": "negative",
+                "input": "GET /products?limit=101",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 400."
+              },
+              {
+                "id": "TC-06",
+                "title": "За замовчуванням",
+                "category": "positive",
+                "input": "GET /products без limit",
+                "steps": [
+                  "Надіслати зазначений HTTP-запит.",
+                  "Перевірити відповідь API."
+                ],
+                "expected": "HTTP 200; до 20 записів."
+              }
+            ]
+          },
+          "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Пагінація каталогу\n\n## Припущення\n- Контракт наведено в навчальній вимозі; реальний API не викликається.\n\n## Тест-кейси\n\n### TC-01 — Валідне значення (positive)\nВхід: GET /products?limit=10\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 10 записів.\n\n### TC-02 — Мінімум (boundary)\nВхід: GET /products?limit=1\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 1 запису.\n\n### TC-03 — Максимум (boundary)\nВхід: GET /products?limit=100\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 100 записів.\n\n### TC-04 — Нижче мінімуму (negative)\nВхід: GET /products?limit=0\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Вище максимуму (negative)\nВхід: GET /products?limit=101\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-06 — За замовчуванням (positive)\nВхід: GET /products без limit\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 20 записів.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}"
+        },
+        "artifactDelta": {},
+        "requestedAuthConfigs": {},
+        "requestedToolConfirmations": {}
+      },
+      "output": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Пагінація каталогу\n\n## Припущення\n- Контракт наведено в навчальній вимозі; реальний API не викликається.\n\n## Тест-кейси\n\n### TC-01 — Валідне значення (positive)\nВхід: GET /products?limit=10\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 10 записів.\n\n### TC-02 — Мінімум (boundary)\nВхід: GET /products?limit=1\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 1 запису.\n\n### TC-03 — Максимум (boundary)\nВхід: GET /products?limit=100\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 100 записів.\n\n### TC-04 — Нижче мінімуму (negative)\nВхід: GET /products?limit=0\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-05 — Вище максимуму (negative)\nВхід: GET /products?limit=101\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 400.\n\n### TC-06 — За замовчуванням (positive)\nВхід: GET /products без limit\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200; до 20 записів.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+      "nodeInfo": {
+        "path": "retro_test_team@1/publish@1",
+        "outputFor": [
+          "retro_test_team@1/publish@1",
+          "retro_test_team@1"
+        ]
+      },
+      "timestamp": 1797677472.4802353
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "state": {
+    "request": "Навчальна вимога замовлення: GET /orders/{id} власника повертає 200, іншого автентифікованого покупця — 403, невідомий ID — 404, без автентифікації — 401.",
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "review_issues": [],
+    "suite": {
+      "feature": "Доступ до замовлення",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Власник",
+          "category": "positive",
+          "input": "GET /orders/42; покупець-власник 42",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200."
+        },
+        {
+          "id": "TC-02",
+          "title": "Інший покупець",
+          "category": "permission",
+          "input": "GET /orders/42; інший автентифікований покупець",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 403."
+        },
+        {
+          "id": "TC-03",
+          "title": "Невідомий ID",
+          "category": "negative",
+          "input": "GET /orders/999; 999 відсутній; власник авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 404."
+        },
+        {
+          "id": "TC-04",
+          "title": "Без автентифікації",
+          "category": "permission",
+          "input": "GET /orders/42; без автентифікації",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 401."
+        }
+      ]
+    },
+    "coverage_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "contract_review": {
+      "score": 5,
+      "missing": [],
+      "case_ids": [
+        "TC-01",
+        "TC-02"
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Доступ до замовлення\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Власник (positive)\nВхід: GET /orders/42; покупець-власник 42\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200.\n\n### TC-02 — Інший покупець (permission)\nВхід: GET /orders/42; інший автентифікований покупець\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 403.\n\n### TC-03 — Невідомий ID (negative)\nВхід: GET /orders/999; 999 відсутній; власник авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 404.\n\n### TC-04 — Без автентифікації (permission)\nВхід: GET /orders/42; без автентифікації\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 401.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+    "result": {
+      "feature": "Доступ до замовлення",
+      "assumptions": [
+        "Умовний навчальний API; використовувати тестові дані."
+      ],
+      "cases": [
+        {
+          "id": "TC-01",
+          "title": "Власник",
+          "category": "positive",
+          "input": "GET /orders/42; покупець-власник 42",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 200."
+        },
+        {
+          "id": "TC-02",
+          "title": "Інший покупець",
+          "category": "permission",
+          "input": "GET /orders/42; інший автентифікований покупець",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 403."
+        },
+        {
+          "id": "TC-03",
+          "title": "Невідомий ID",
+          "category": "negative",
+          "input": "GET /orders/999; 999 відсутній; власник авторизований",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 404."
+        },
+        {
+          "id": "TC-04",
+          "title": "Без автентифікації",
+          "category": "permission",
+          "input": "GET /orders/42; без автентифікації",
+          "steps": [
+            "Надіслати зазначений HTTP-запит.",
+            "Перевірити відповідь API."
+          ],
+          "expected": "HTTP 401."
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "t": 0.000774,
+      "author": "retro_test_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.003498,
+      "author": "test_author",
+      "node": "test_author@1",
+      "route": null,
+      "text": "{\"feature\": \"Доступ до замовлення\", \"assumptions\": [\"Умовний навчальний API; використовувати тестові дані.\"], \"cases\": [{\"id\": \"TC-01\", \"title\": \"Власник\", \"category\": \"positive\", \"input\": \"GET /orders/42; покупець-власник 42\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 200.\"}, {\"id\": \"TC-02\", \"title\": \"Інший покупець\", \"category\": \"permission\", \"input\": \"GET /orders/42; інший автентифікований покупець\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 403.\"}, {\"id\": \"TC-03\", \"title\": \"Невідомий ID\", \"category\": \"negative\", \"input\": \"GET /orders/999; 999 відсутній; власник авторизований\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 404.\"}, {\"id\": \"TC-04\", \"title\": \"Без автентифікації\", \"category\": \"permission\", \"input\": \"GET /orders/42; без автентифікації\", \"steps\": [\"Надіслати зазначений HTTP-запит.\", \"Перевірити відповідь API.\"], \"expected\": \"HTTP 401.\"}]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.004327,
+      "author": "retro_test_team",
+      "node": "format_check@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.007907,
+      "author": "coverage_reviewer",
+      "node": "coverage_reviewer@1",
+      "route": null,
+      "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.007959,
+      "author": "contract_reviewer",
+      "node": "contract_reviewer@1",
+      "route": null,
+      "text": "{\"score\": 5, \"missing\": [], \"case_ids\": [\"TC-01\", \"TC-02\"]}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.008898,
+      "author": "retro_test_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.009298,
+      "author": "retro_test_team",
+      "node": "review_check@1",
+      "route": "ok",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.011554,
+      "author": "review_lead",
+      "node": "review_lead@1",
+      "route": null,
+      "text": "{\"decision\": \"APPROVE\", \"comments\": []}",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.012314,
+      "author": "retro_test_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": "",
+      "usage_total_tokens": null
+    },
+    {
+      "t": 0.012864,
+      "author": "retro_test_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Набір тест-кейсів Retro Garage\n\nОб'єкт: Доступ до замовлення\n\n## Припущення\n- Умовний навчальний API; використовувати тестові дані.\n\n## Тест-кейси\n\n### TC-01 — Власник (positive)\nВхід: GET /orders/42; покупець-власник 42\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 200.\n\n### TC-02 — Інший покупець (permission)\nВхід: GET /orders/42; інший автентифікований покупець\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 403.\n\n### TC-03 — Невідомий ID (negative)\nВхід: GET /orders/999; 999 відсутній; власник авторизований\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 404.\n\n### TC-04 — Без автентифікації (permission)\nВхід: GET /orders/42; без автентифікації\nКроки:\n1. Надіслати зазначений HTTP-запит.\n2. Перевірити відповідь API.\nОчікуваний результат: HTTP 401.\n\n## Рішення\nСтатус: approved; чернеток: 1.\ncoverage_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\ncontract_review: {'score': 5, 'missing': [], 'case_ids': ['TC-01', 'TC-02']}\nverdict: {'decision': 'APPROVE', 'comments': []}",
+      "usage_total_tokens": null
+    }
+  ],
+  "calls": {
+    "test_author": 1,
+    "coverage_reviewer": 1,
+    "contract_reviewer": 1,
+    "review_lead": 1
+  },
+  "tokens": null,
+  "seconds": 0.013295,
+  "mode": "scripted",
+  "model": "scripted-fixture",
+  "fixture_calls": [
+    "AUTHOR",
+    "COVERAGE",
+    "CONTRACT",
+    "LEAD"
+  ],
+  "peak_fixture_concurrency": 2
+}
